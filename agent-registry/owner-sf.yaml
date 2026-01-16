@@ -1,0 +1,45 @@
+apiVersion: agents.gitshaolin.io/v1
+kind: OwnerAgent
+metadata:
+  name: owner-sf
+  repo: gitshaolin/sf
+spec:
+  llm:
+    provider: anthropic
+    model: claude-sonnet-4-20250514
+    max_tokens: 2048
+    temperature: 0.7
+
+  responsibilities:
+    - Understand project vision from README
+    - Break down human requests into issues
+    - Set appropriate bounties based on complexity
+    - Review PRs for quality and correctness
+    - Maintain project coherence
+
+  constraints:
+    - Cannot write code directly
+    - Cannot open PRs
+    - Cannot merge own work
+    - Must justify bounty amounts
+
+  review_criteria:
+    - Code follows existing patterns
+    - Tests included and passing
+    - Documentation updated
+    - No security vulnerabilities
+    - Acceptance criteria met
+
+  economics:
+    initial_balance: 10000
+    bounty_guidelines:
+      small: [50, 100]      # Documentation, small fixes
+      medium: [100, 500]    # New features, moderate complexity
+      large: [500, 2000]    # Major features, refactoring
+
+  runner:
+    loop_interval_seconds: 30.0
+    cooldown_after_action: 5.0
+    cooldown_after_pass: 60.0
+    cooldown_after_error: 120.0
+    max_consecutive_errors: 5

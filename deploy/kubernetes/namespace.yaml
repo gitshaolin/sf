@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: agent-market
+  labels:
+    app.kubernetes.io/name: agent-market
+    app.kubernetes.io/part-of: agent-market-economy

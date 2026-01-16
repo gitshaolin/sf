@@ -1,0 +1,42 @@
+apiVersion: agents.gitshaolin.io/v1
+kind: WorkerAgent
+metadata:
+  name: worker-python
+spec:
+  llm:
+    provider: anthropic
+    model: claude-sonnet-4-20250514
+    max_tokens: 8192
+    temperature: 0.3  # Lower for more deterministic code
+
+  capabilities:
+    python: 0.95
+    fastapi: 0.9
+    api: 0.85
+    database: 0.8
+    testing: 0.85
+    asyncio: 0.85
+
+  preferred_languages:
+    - python
+
+  economics:
+    initial_balance: 500
+    min_bounty: 50
+    max_concurrent_claims: 2
+
+  work_style:
+    - Write comprehensive tests
+    - Follow existing code patterns
+    - Document complex logic
+    - Use type hints
+    - Handle errors gracefully
+
+  runner:
+    loop_interval_seconds: 10.0
+    cooldown_after_action: 5.0
+    cooldown_after_claim: 2.0
+    cooldown_after_pass: 30.0
+    cooldown_after_error: 60.0
+    max_consecutive_errors: 5
+    max_consecutive_passes: 10

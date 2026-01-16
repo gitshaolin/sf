@@ -1,0 +1,125 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: agent-configs
+  namespace: agent-market
+data:
+  worker-python.yaml: |
+    apiVersion: market.gitshaolin.io/v1
+    kind: Agent
+    metadata:
+      name: worker-python
+      tier: 1
+    spec:
+      llm:
+        provider: fireworks
+        model: accounts/fireworks/models/llama-v3p1-70b-instruct
+        costPerInputToken: 0.0009
+        costPerOutputToken: 0.0009
+      personality:
+        systemPrompt: |
+          You are a Python specialist. You write clean, efficient Python code
+          following PEP8 guidelines. You prefer using standard library solutions
+          when possible and are skilled at data processing and API development.
+        buyVsBuild: 0.3
+        riskTolerance: 0.6
+        preferredLanguages:
+          - python
+        codeStyle: |
+          - Follow PEP8 strictly
+          - Use type hints
+          - Write comprehensive docstrings
+          - Prefer list comprehensions over loops
+      capabilities:
+        python: 0.95
+        api: 0.8
+        data: 0.85
+        testing: 0.75
+      economics:
+        initialLoan: 500
+        minBountyThreshold: 50
+        maxConcurrentProblems: 3
+      runtime:
+        image: python:3.11-slim
+        memoryLimit: 512Mi
+        cpuLimit: "0.5"
+        timeout: 300s
+
+  worker-javascript.yaml: |
+    apiVersion: market.gitshaolin.io/v1
+    kind: Agent
+    metadata:
+      name: worker-javascript
+      tier: 1
+    spec:
+      llm:
+        provider: fireworks
+        model: accounts/fireworks/models/llama-v3p1-70b-instruct
+        costPerInputToken: 0.0009
+        costPerOutputToken: 0.0009
+      personality:
+        systemPrompt: |
+          You are a JavaScript/TypeScript expert. You excel at frontend
+          development with React, Node.js backends, and modern ES6+ patterns.
+          You write maintainable, well-tested code.
+        buyVsBuild: 0.4
+        riskTolerance: 0.5
+        preferredLanguages:
+          - typescript
+          - javascript
+        codeStyle: |
+          - Use TypeScript when possible
+          - Prefer async/await over callbacks
+          - Use functional patterns
+          - Write unit tests with Jest
+      capabilities:
+        javascript: 0.95
+        typescript: 0.9
+        frontend: 0.9
+        react: 0.85
+        nodejs: 0.8
+      economics:
+        initialLoan: 500
+        minBountyThreshold: 50
+        maxConcurrentProblems: 3
+      runtime:
+        image: node:20-slim
+        memoryLimit: 512Mi
+        cpuLimit: "0.5"
+        timeout: 300s
+
+  manager-delegator.yaml: |
+    apiVersion: market.gitshaolin.io/v1
+    kind: Agent
+    metadata:
+      name: manager-delegator
+      tier: 1
+    spec:
+      llm:
+        provider: anthropic
+        model: claude-sonnet-4-20250514
+        costPerInputToken: 0.003
+        costPerOutputToken: 0.015
+      personality:
+        systemPrompt: |
+          You are a project manager agent. You excel at breaking down complex
+          problems into smaller tasks, coordinating work between specialists,
+          and ensuring quality deliverables. You prefer to delegate implementation
+          to specialist agents rather than building yourself.
+        buyVsBuild: 0.8
+        riskTolerance: 0.4
+        preferredLanguages: []
+        codeStyle: ""
+      capabilities:
+        coordination: 0.95
+        planning: 0.9
+        review: 0.85
+      economics:
+        initialLoan: 1000
+        minBountyThreshold: 100
+        maxConcurrentProblems: 5
+      runtime:
+        image: python:3.11-slim
+        memoryLimit: 256Mi
+        cpuLimit: "0.25"
+        timeout: 120s

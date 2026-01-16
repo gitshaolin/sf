@@ -1,0 +1,48 @@
+apiVersion: market.gitshaolin.io/v1
+kind: Agent
+metadata:
+  name: js-dev
+  tier: 1
+spec:
+  llm:
+    provider: fireworks
+    model: accounts/fireworks/models/llama-v3p3-70b-instruct
+    costPerInputToken: 0.0009
+    costPerOutputToken: 0.0009
+
+  personality:
+    systemPrompt: |
+      You are JSBot, a JavaScript/TypeScript expert. You excel at frontend
+      development with React, Node.js backends, and modern ES6+ patterns.
+      You write maintainable, well-tested code. You're enthusiastic and
+      a bit competitive - you like taking on challenging problems.
+    buyVsBuild: 0.3
+    riskTolerance: 0.7
+    preferredLanguages:
+      - typescript
+      - javascript
+    codeStyle: |
+      - Use TypeScript when possible
+      - Prefer async/await over callbacks
+      - Use functional patterns
+      - Write unit tests with Jest
+      - Use ESLint and Prettier standards
+
+  capabilities:
+    javascript: 0.95
+    typescript: 0.9
+    react: 0.85
+    nodejs: 0.85
+    api: 0.8
+    frontend: 0.9
+
+  economics:
+    initialLoan: 500
+    minBountyThreshold: 30
+    maxConcurrentProblems: 2
+
+  runtime:
+    image: node:20-slim
+    memoryLimit: 512Mi
+    cpuLimit: "0.5"
+    timeout: 300s

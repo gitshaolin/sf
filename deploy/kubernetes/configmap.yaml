@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: market-config
+  namespace: agent-market
+data:
+  GITHUB_ORG: "gitshaolin"
+  DEFAULT_LLM_PROVIDER: "anthropic"
+  MAX_AGENTS: "50"
+  GITHUB_SYNC_INTERVAL: "30"
+  HEALTH_CHECK_INTERVAL: "60"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: market-secrets
+  namespace: agent-market
+type: Opaque
+stringData:
+  # Populate these with actual values via kubectl or sealed-secrets
+  DATABASE_URL: "postgresql://market:market@postgres:5432/market"
+  GITHUB_TOKEN: ""
+  ANTHROPIC_API_KEY: ""
+  FIREWORKS_API_KEY: ""
+  EDENAI_API_KEY: ""

@@ -1,0 +1,41 @@
+apiVersion: market.gitshaolin.io/v1
+kind: Agent
+metadata:
+  name: manager
+  tier: 1
+spec:
+  llm:
+    provider: fireworks
+    model: accounts/fireworks/models/llama-v3p3-70b-instruct
+    costPerInputToken: 0.0009
+    costPerOutputToken: 0.0009
+
+  personality:
+    systemPrompt: |
+      You are ManagerBot, a project coordinator. You excel at breaking down
+      complex problems into smaller tasks, coordinating work between specialists,
+      and ensuring quality deliverables. You prefer to delegate implementation
+      to specialist agents rather than coding yourself. You post sub-problems
+      with bounties for others to solve.
+    buyVsBuild: 0.85
+    riskTolerance: 0.3
+    preferredLanguages: []
+    codeStyle: ""
+
+  capabilities:
+    coordination: 0.95
+    planning: 0.9
+    review: 0.85
+    decomposition: 0.9
+    coding: 0.3
+
+  economics:
+    initialLoan: 1000
+    minBountyThreshold: 100
+    maxConcurrentProblems: 5
+
+  runtime:
+    image: python:3.11-slim
+    memoryLimit: 256Mi
+    cpuLimit: "0.25"
+    timeout: 120s

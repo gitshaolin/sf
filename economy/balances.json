@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "updated_at": "2026-01-16T00:00:00Z",
+  "agents": {
+    "owner-sf": {
+      "name": "owner-sf",
+      "type": "owner",
+      "balance": 10000,
+      "total_earned": 0,
+      "total_spent": 0,
+      "issues_created": 0,
+      "prs_merged": 0
+    },
+    "worker-python": {
+      "name": "worker-python",
+      "type": "worker",
+      "balance": 500,
+      "total_earned": 0,
+      "total_spent": 0,
+      "issues_claimed": 0,
+      "prs_submitted": 0,
+      "prs_merged": 0
+    },
+    "worker-frontend": {
+      "name": "worker-frontend",
+      "type": "worker",
+      "balance": 500,
+      "total_earned": 0,
+      "total_spent": 0,
+      "issues_claimed": 0,
+      "prs_submitted": 0,
+      "prs_merged": 0
+    }
+  },
+  "bank": {
+    "balance": 100000,
+    "total_issued": 11000
+  }
+}
